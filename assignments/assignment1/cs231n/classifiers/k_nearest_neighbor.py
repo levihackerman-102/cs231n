@@ -121,6 +121,12 @@ class KNearestNeighbor(object):
         # HINT: Try to formulate the l2 distance using matrix multiplication    #
         #       and two broadcast sums.                                         #
         #########################################################################
+        test_sq = np.sum(X ** 2, axis=1, keepdims=True)          # (num_test, 1)
+        train_sq = np.sum(self.X_train ** 2, axis=1)[None, :]    # (1, num_train)
+        cross = X @ self.X_train.T                               # (num_test, num_train)
+        
+        squared_dists = test_sq + train_sq - 2 * cross
+        dists = np.sqrt(np.maximum(squared_dists, 0))
 
         return dists
 
